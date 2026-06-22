@@ -18,7 +18,7 @@ const openai = new OpenAI({
     apiKey: OPENAPIKEY,
   });
 
-  app.use(bodyParser.urlencoded({extended: true})); 
+app.use(bodyParser.urlencoded({extended: true})); 
 app.use(express.static("public"));
 
 app.set('view engine', ejs);
@@ -37,6 +37,7 @@ app.get('/history/:title',async (req, res)=>{
   console.log(movie);
   res.render('movies.ejs', movie);
 });
+
 app.post('/movie', async (req, res)=>{
     console.log(req.body);
     const data = await fetchSynopsis(req.body.Idea);
@@ -108,7 +109,7 @@ async function fetchSynopsis(outline) {
           matches.push(match[1]); // Extracted content inside brackets
       }
   
-      const combinedString = matches.join(', ');
+      const combinedString = matche0s.join(', ');
       return combinedString;
   }
 
