@@ -8,9 +8,11 @@ import axios from 'axios';
 import path from 'path';
 import dotenv from 'dotenv';
 import { createSynops, getSynopsisByTitle, getAllTitles } from './controllers/synopController.js';
+import connectDB from './models/db.js';
 
-mongoose.connect("mongodb://127.0.0.1:27017/synopsis");
+
 dotenv.config();
+connectDB()
 const port = 3000;
 const app = express();
 const OPENAPIKEY = process.env.OPEN_API_KEY;
